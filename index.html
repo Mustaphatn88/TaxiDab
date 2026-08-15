@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F1013">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="TaxiDab — Carnet personnel de revenus pour chauffeur de taxi de nuit. 100% hors-ligne.">
+  <title>TaxiDab — Carnet de Route</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2.4" width="6" height="3" rx="1" fill="#0F1013" stroke="none"/>
+            <path d="M4.8 10.5 6.4 6.6A2 2 0 0 1 8.3 5.2h7.4a2 2 0 0 1 1.9 1.4l1.6 3.9"/>
+            <path d="M3.6 10.5h16.8c.9 0 1.6.7 1.6 1.6v2.9h-1.5"/>
+            <circle cx="7.6" cy="15.6" r="1.7"/>
+            <circle cx="16.4" cy="15.6" r="1.7"/>
+            <path d="M9.3 15.6h5.4"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>TaxiDab</h1>
+          <p id="headerDate"></p>
+        </div>
+      </div>
+      <span class="brand-badge">NIGHT</span>
+    </header>
+
+    <main id="screens">
+
+      <section class="screen active" id="screen-fast" aria-label="Enregistrement rapide" aria-hidden="false">
+        <div class="segmented" id="statusSelector" data-status="work" role="tablist" aria-label="Statut du jour">
+          <span class="seg-thumb" aria-hidden="true"></span>
+          <button type="button" class="seg-btn active" data-status="work" role="tab">&#128661; Travail</button>
+          <button type="button" class="seg-btn" data-status="rest" role="tab">&#127769; Repos</button>
+          <button type="button" class="seg-btn" data-status="breakdown" role="tab">&#128295; Panne</button>
+        </div>
+
+        <div class="card form-card">
+          <div class="card-title">La journ&eacute;e d'aujourd'hui</div>
+          <label class="field">
+            <span class="field-label">Recette Totale</span>
+            <div class="input-wrap">
+              <input id="inRecette" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+              <span class="input-suffix">DT</span>
+            </div>
+          </label>
+          <label class="field">
+            <span class="field-label">D&eacute;penses Carburant</span>
+            <div class="input-wrap">
+              <input id="inFuel" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+              <span class="input-suffix">DT</span>
+            </div>
+          </label>
+          <label class="field">
+            <span class="field-label">Mes D&eacute;penses Personnelles</span>
+            <div class="input-wrap">
+              <input id="inPersonal" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+              <span class="input-suffix">DT</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="results-row">
+          <div class="card hero-card hero-yellow">
+            <span class="hero-label">NET PATRON</span>
+            <span class="hero-value" id="valNetPatron">0 DT</span>
+            <span class="hero-sub">Part patron &#8722; carburant</span>
+          </div>
+          <div class="card hero-card hero-green">
+            <span class="hero-label">MON NET</span>
+            <span class="hero-value" id="valNetChauffeur">0 DT</span>
+            <span class="hero-sub">Ma part &#8722; d&eacute;p. perso</span>
+          </div>
+        </div>
+
+        <button type="button" id="btnSave" class="cta">&#10003;&nbsp; ENREGISTRER LA JOURN&Eacute;E</button>
+      </section>
+
+      <section class="screen" id="screen-dash" aria-label="Tableau de bord" aria-hidden="true">
+        <div class="card hero-metric">
+          <div class="metric-top">
+            <span class="metric-label">MON GAIN NET DU MOIS</span>
+            <span class="badge" id="badgeActive">INACTIF</span>
+          </div>
+          <div class="metric-value" id="monthNet">0 DT</div>
+          <div class="metric-sub" id="monthMeta">&Agrave; venir</div>
+        </div>
+
+        <div class="widgets-row">
+          <div class="card widget">
+            <span class="widget-label">Part Patron</span>
+            <span class="widget-value" id="monthPatron">0 DT</span>
+            <span class="widget-sub">ce mois</span>
+          </div>
+          <div class="card widget">
+            <span class="widget-label">Frais Carburant</span>
+            <span class="widget-value" id="monthFuel">0 DT</span>
+            <span class="widget-sub">ce mois</span>
+          </div>
+          <div class="card widget">
+            <span class="widget-label">Recette Totale</span>
+            <span class="widget-value" id="monthRecette">0 DT</span>
+            <span class="widget-sub">ce mois</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Statistiques de Vie</div>
+          <div class="stat-row">
+            <span class="stat-name">&#128661; Travail</span>
+            <div class="bar"><div class="bar-fill fill-work" id="barWork"></div></div>
+            <span class="stat-count" id="cntWork">0 j</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">&#127769; Repos</span>
+            <div class="bar"><div class="bar-fill fill-rest" id="barRest"></div></div>
+            <span class="stat-count" id="cntRest">0 j</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">&#128295; Panne</span>
+            <div class="bar"><div class="bar-fill fill-breakdown" id="barBreakdown"></div></div>
+            <span class="stat-count" id="cntBreakdown">0 j</span>
+          </div>
+        </div>
+
+        <div class="card history-card">
+          <div class="card-title">Historique des journ&eacute;es</div>
+          <div id="historyList"></div>
+          <div id="historyEmpty" class="empty-state">
+            <span class="empty-icon">&#128467;</span>
+            <p>Aucune journ&eacute;e enregistr&eacute;e pour l'instant.</p>
+            <p class="empty-sub">Enregistrez votre premi&egrave;re journ&eacute;e via &#9889; Fast Log.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-copilot" aria-label="AI Copilot" aria-hidden="true">
+        <div class="copilot-header">
+          <span class="copilot-orb" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>
+              <path d="M18.5 14.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6z"/>
+            </svg>
+          </span>
+          <h2>AI CO-PILOT</h2>
+          <p>Pr&eacute;vision de mes revenus</p>
+        </div>
+
+        <div class="card avg-card">
+          <span class="metric-label">GAIN JOURNALIER MOYEN</span>
+          <div class="avg-value" id="avgDaily">0 DT</div>
+          <div class="metric-sub" id="avgSource">Aucune journ&eacute;e de travail enregistr&eacute;e</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">R&eacute;glages de pr&eacute;vision</div>
+          <div class="counter-row">
+            <span class="counter-name">&#127769; Jours de repos</span>
+            <div class="counter">
+              <button type="button" class="counter-btn" data-key="restDays" data-dir="-1" aria-label="Moins de jours de repos">&minus;</button>
+              <span class="counter-value" id="cntRestDays">6</span>
+              <button type="button" class="counter-btn" data-key="restDays" data-dir="1" aria-label="Plus de jours de repos">+</button>
+            </div>
+          </div>
+          <div class="counter-row">
+            <span class="counter-name">&#128295; Jours de panne</span>
+            <div class="counter">
+              <button type="button" class="counter-btn" data-key="breakdownDays" data-dir="-1" aria-label="Moins de jours de panne">&minus;</button>
+              <span class="counter-value" id="cntBreakdownDays">2</span>
+              <button type="button" class="counter-btn" data-key="breakdownDays" data-dir="1" aria-label="Plus de jours de panne">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card forecast-card" id="forecastCard">
+          <span class="metric-label">REVENU PR&Eacute;VU DU MOIS PROCHAIN</span>
+          <div class="forecast-value" id="forecastValue">0 DT</div>
+          <div class="metric-sub" id="forecastMeta"></div>
+        </div>
+
+        <div class="notice hidden" id="forecastNotice">
+          Pas assez de donn&eacute;es pour une pr&eacute;vision fiable. Continuez &agrave; enregistrer vos journ&eacute;es.
+        </div>
+      </section>
+
+    </main>
+
+    <nav id="bottomNav" data-active="0" aria-label="Navigation principale">
+      <span class="nav-pill" aria-hidden="true"></span>
+      <button type="button" class="nav-btn active" data-screen="screen-fast">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5z"/>
+        </svg>
+        <span>Fast Log</span>
+      </button>
+      <button type="button" class="nav-btn" data-screen="screen-dash">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 20v-6M12 20V9M19 20V4"/>
+        </svg>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" class="nav-btn" data-screen="screen-copilot">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>
+          <path d="M18.5 14.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6z"/>
+        </svg>
+        <span>AI Copilot</span>
+      </button>
+    </nav>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

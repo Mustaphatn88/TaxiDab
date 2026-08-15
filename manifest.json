@@ -1,0 +1,22 @@
+{
+  "name": "TaxiDab — Carnet de Revenus",
+  "short_name": "TaxiDab",
+  "description": "Carnet personnel de revenus pour chauffeur de taxi de nuit. 100% hors-ligne.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F1013",
+  "theme_color": "#0F1013",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20512'%3E%3Crect%20width='512'%20height='512'%20rx='110'%20fill='%23FFD800'/%3E%3Crect%20x='116'%20y='116'%20width='280'%20height='280'%20rx='64'%20fill='%230F1013'/%3E%3Ctext%20x='256'%20y='345'%20font-family='Arial,%20Helvetica,%20sans-serif'%20font-size='240'%20font-weight='900'%20text-anchor='middle'%20fill='%23FFD800'%3ET%3C/text%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
